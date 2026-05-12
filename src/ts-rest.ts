@@ -25,7 +25,6 @@ export const todoContract = c.router(
       query: ListTodosQuerySchema,
       responses: {
         200: z.array(TodoSchema),
-        401: ErrorSchema,
       },
       summary: 'List todos',
     },
@@ -36,7 +35,6 @@ export const todoContract = c.router(
       body: CreateTodoRequestSchema,
       responses: {
         201: TodoSchema,
-        401: ErrorSchema,
       },
       summary: 'Create a todo',
     },
@@ -49,7 +47,6 @@ export const todoContract = c.router(
       }),
       responses: {
         200: TodoSchema,
-        401: ErrorSchema,
         404: ErrorSchema,
       },
       summary: 'Get a todo',
@@ -61,7 +58,6 @@ export const todoContract = c.router(
       body: ToggleAllTodosRequestSchema,
       responses: {
         200: z.array(TodoSchema),
-        401: ErrorSchema,
       },
       summary: 'Mark every todo completed or active',
     },
@@ -71,7 +67,6 @@ export const todoContract = c.router(
       headers: RequestCookieHeadersSchema,
       responses: {
         204: c.noBody(),
-        401: ErrorSchema,
       },
       summary: 'Delete every completed todo',
     },
@@ -86,7 +81,6 @@ export const todoContract = c.router(
       responses: {
         200: TodoSchema,
         204: c.noBody(),
-        401: ErrorSchema,
         404: ErrorSchema,
       },
       summary: 'Update a todo title or completion state',
@@ -100,7 +94,6 @@ export const todoContract = c.router(
       }),
       responses: {
         204: c.noBody(),
-        401: ErrorSchema,
         404: ErrorSchema,
       },
       summary: 'Delete a todo',

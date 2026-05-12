@@ -46,14 +46,6 @@ const notFoundResponse = {
         },
     },
 };
-const unauthorizedResponse = {
-    description: 'Authentication required',
-    content: {
-        'application/json': {
-            schema: { $ref: '#/components/schemas/Error' },
-        },
-    },
-};
 const cookieHeaderParameter = {
     name: 'Cookie',
     in: 'header',
@@ -87,7 +79,6 @@ export const todoOpenApiDocument = {
                 ],
                 responses: {
                     '200': todoArrayResponse,
-                    '401': unauthorizedResponse,
                 },
             },
             post: {
@@ -104,7 +95,6 @@ export const todoOpenApiDocument = {
                 },
                 responses: {
                     '201': todoResponse,
-                    '401': unauthorizedResponse,
                 },
             },
             patch: {
@@ -121,7 +111,6 @@ export const todoOpenApiDocument = {
                 },
                 responses: {
                     '200': todoArrayResponse,
-                    '401': unauthorizedResponse,
                 },
             },
         },
@@ -132,7 +121,6 @@ export const todoOpenApiDocument = {
                 parameters: [{ $ref: '#/components/parameters/CookieHeader' }],
                 responses: {
                     '204': noContentResponse,
-                    '401': unauthorizedResponse,
                 },
             },
         },
@@ -146,7 +134,6 @@ export const todoOpenApiDocument = {
                 ],
                 responses: {
                     '200': todoResponse,
-                    '401': unauthorizedResponse,
                     '404': notFoundResponse,
                 },
             },
@@ -168,7 +155,6 @@ export const todoOpenApiDocument = {
                 responses: {
                     '200': todoResponse,
                     '204': noContentResponse,
-                    '401': unauthorizedResponse,
                     '404': notFoundResponse,
                 },
             },
@@ -181,7 +167,6 @@ export const todoOpenApiDocument = {
                 ],
                 responses: {
                     '204': noContentResponse,
-                    '401': unauthorizedResponse,
                     '404': notFoundResponse,
                 },
             },

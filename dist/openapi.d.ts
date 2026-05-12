@@ -35,16 +35,6 @@ export declare const todoOpenApiDocument: {
                             };
                         };
                     };
-                    readonly '401': {
-                        readonly description: "Authentication required";
-                        readonly content: {
-                            readonly 'application/json': {
-                                readonly schema: {
-                                    readonly $ref: "#/components/schemas/Error";
-                                };
-                            };
-                        };
-                    };
                 };
             };
             readonly post: {
@@ -70,16 +60,6 @@ export declare const todoOpenApiDocument: {
                             readonly 'application/json': {
                                 readonly schema: {
                                     readonly $ref: "#/components/schemas/Todo";
-                                };
-                            };
-                        };
-                    };
-                    readonly '401': {
-                        readonly description: "Authentication required";
-                        readonly content: {
-                            readonly 'application/json': {
-                                readonly schema: {
-                                    readonly $ref: "#/components/schemas/Error";
                                 };
                             };
                         };
@@ -116,16 +96,6 @@ export declare const todoOpenApiDocument: {
                             };
                         };
                     };
-                    readonly '401': {
-                        readonly description: "Authentication required";
-                        readonly content: {
-                            readonly 'application/json': {
-                                readonly schema: {
-                                    readonly $ref: "#/components/schemas/Error";
-                                };
-                            };
-                        };
-                    };
                 };
             };
         };
@@ -139,16 +109,6 @@ export declare const todoOpenApiDocument: {
                 readonly responses: {
                     readonly '204': {
                         readonly description: "No content";
-                    };
-                    readonly '401': {
-                        readonly description: "Authentication required";
-                        readonly content: {
-                            readonly 'application/json': {
-                                readonly schema: {
-                                    readonly $ref: "#/components/schemas/Error";
-                                };
-                            };
-                        };
                     };
                 };
             };
@@ -169,16 +129,6 @@ export declare const todoOpenApiDocument: {
                             readonly 'application/json': {
                                 readonly schema: {
                                     readonly $ref: "#/components/schemas/Todo";
-                                };
-                            };
-                        };
-                    };
-                    readonly '401': {
-                        readonly description: "Authentication required";
-                        readonly content: {
-                            readonly 'application/json': {
-                                readonly schema: {
-                                    readonly $ref: "#/components/schemas/Error";
                                 };
                             };
                         };
@@ -227,16 +177,6 @@ export declare const todoOpenApiDocument: {
                     readonly '204': {
                         readonly description: "No content";
                     };
-                    readonly '401': {
-                        readonly description: "Authentication required";
-                        readonly content: {
-                            readonly 'application/json': {
-                                readonly schema: {
-                                    readonly $ref: "#/components/schemas/Error";
-                                };
-                            };
-                        };
-                    };
                     readonly '404': {
                         readonly description: "Todo not found";
                         readonly content: {
@@ -260,16 +200,6 @@ export declare const todoOpenApiDocument: {
                 readonly responses: {
                     readonly '204': {
                         readonly description: "No content";
-                    };
-                    readonly '401': {
-                        readonly description: "Authentication required";
-                        readonly content: {
-                            readonly 'application/json': {
-                                readonly schema: {
-                                    readonly $ref: "#/components/schemas/Error";
-                                };
-                            };
-                        };
                     };
                     readonly '404': {
                         readonly description: "Todo not found";

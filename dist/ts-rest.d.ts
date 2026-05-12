@@ -25,9 +25,6 @@ export declare const todoContract: {
                 createdAt: z.ZodString;
                 updatedAt: z.ZodString;
             }, z.core.$strip>>;
-            401: z.ZodObject<{
-                message: z.ZodString;
-            }, z.core.$strip>;
         };
     };
     createTodo: {
@@ -48,9 +45,6 @@ export declare const todoContract: {
                 createdAt: z.ZodString;
                 updatedAt: z.ZodString;
             }, z.core.$strip>;
-            401: z.ZodObject<{
-                message: z.ZodString;
-            }, z.core.$strip>;
         };
     };
     getTodo: {
@@ -70,9 +64,6 @@ export declare const todoContract: {
                 completed: z.ZodBoolean;
                 createdAt: z.ZodString;
                 updatedAt: z.ZodString;
-            }, z.core.$strip>;
-            401: z.ZodObject<{
-                message: z.ZodString;
             }, z.core.$strip>;
             404: z.ZodObject<{
                 message: z.ZodString;
@@ -97,9 +88,6 @@ export declare const todoContract: {
                 createdAt: z.ZodString;
                 updatedAt: z.ZodString;
             }, z.core.$strip>>;
-            401: z.ZodObject<{
-                message: z.ZodString;
-            }, z.core.$strip>;
         };
     };
     clearCompleted: {
@@ -111,9 +99,6 @@ export declare const todoContract: {
         }, z.core.$strip>;
         responses: {
             204: typeof import("@ts-rest/core").ContractNoBody;
-            401: z.ZodObject<{
-                message: z.ZodString;
-            }, z.core.$strip>;
         };
     };
     updateTodo: {
@@ -139,9 +124,6 @@ export declare const todoContract: {
                 updatedAt: z.ZodString;
             }, z.core.$strip>;
             204: typeof import("@ts-rest/core").ContractNoBody;
-            401: z.ZodObject<{
-                message: z.ZodString;
-            }, z.core.$strip>;
             404: z.ZodObject<{
                 message: z.ZodString;
             }, z.core.$strip>;
@@ -159,9 +141,6 @@ export declare const todoContract: {
         }, z.core.$strip>;
         responses: {
             204: typeof import("@ts-rest/core").ContractNoBody;
-            401: z.ZodObject<{
-                message: z.ZodString;
-            }, z.core.$strip>;
             404: z.ZodObject<{
                 message: z.ZodString;
             }, z.core.$strip>;
