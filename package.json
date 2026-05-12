@@ -31,7 +31,6 @@
     }
   },
   "scripts": {
-    "prepare": "pnpm build",
     "typecheck": "tsc --noEmit",
     "build": "tsc && node scripts/write-openapi.mjs"
   },
