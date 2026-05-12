@@ -1,0 +1,106 @@
+import { z } from 'zod';
+export declare const todoContract: {
+    listTodos: {
+        query: z.ZodObject<{
+            filter: z.ZodDefault<z.ZodEnum<{
+                completed: "completed";
+                all: "all";
+                active: "active";
+            }>>;
+        }, z.core.$strip>;
+        summary: "List todos";
+        method: "GET";
+        path: "/api/todos";
+        responses: {
+            200: z.ZodArray<z.ZodObject<{
+                id: z.ZodString;
+                title: z.ZodString;
+                completed: z.ZodBoolean;
+                createdAt: z.ZodString;
+                updatedAt: z.ZodString;
+            }, z.core.$strip>>;
+        };
+    };
+    createTodo: {
+        summary: "Create a todo";
+        method: "POST";
+        body: z.ZodObject<{
+            title: z.ZodString;
+        }, z.core.$strip>;
+        path: "/api/todos";
+        responses: {
+            201: z.ZodObject<{
+                id: z.ZodString;
+                title: z.ZodString;
+                completed: z.ZodBoolean;
+                createdAt: z.ZodString;
+                updatedAt: z.ZodString;
+            }, z.core.$strip>;
+        };
+    };
+    toggleAllTodos: {
+        summary: "Mark every todo completed or active";
+        method: "PATCH";
+        body: z.ZodObject<{
+            completed: z.ZodBoolean;
+        }, z.core.$strip>;
+        path: "/api/todos";
+        responses: {
+            200: z.ZodArray<z.ZodObject<{
+                id: z.ZodString;
+                title: z.ZodString;
+                completed: z.ZodBoolean;
+                createdAt: z.ZodString;
+                updatedAt: z.ZodString;
+            }, z.core.$strip>>;
+        };
+    };
+    clearCompleted: {
+        summary: "Delete every completed todo";
+        method: "DELETE";
+        path: "/api/todos/completed";
+        responses: {
+            204: typeof import("@ts-rest/core").ContractNoBody;
+        };
+    };
+    updateTodo: {
+        pathParams: z.ZodObject<{
+            id: z.ZodString;
+        }, z.core.$strip>;
+        summary: "Update a todo title or completion state";
+        method: "PATCH";
+        body: z.ZodObject<{
+            title: z.ZodOptional<z.ZodString>;
+            completed: z.ZodOptional<z.ZodBoolean>;
+        }, z.core.$strip>;
+        path: "/api/todos/:id";
+        responses: {
+            200: z.ZodObject<{
+                id: z.ZodString;
+                title: z.ZodString;
+                completed: z.ZodBoolean;
+                createdAt: z.ZodString;
+                updatedAt: z.ZodString;
+            }, z.core.$strip>;
+            204: typeof import("@ts-rest/core").ContractNoBody;
+            404: z.ZodObject<{
+                message: z.ZodString;
+            }, z.core.$strip>;
+        };
+    };
+    deleteTodo: {
+        pathParams: z.ZodObject<{
+            id: z.ZodString;
+        }, z.core.$strip>;
+        summary: "Delete a todo";
+        method: "DELETE";
+        path: "/api/todos/:id";
+        responses: {
+            204: typeof import("@ts-rest/core").ContractNoBody;
+            404: z.ZodObject<{
+                message: z.ZodString;
+            }, z.core.$strip>;
+        };
+    };
+};
+//# sourceMappingURL=ts-rest.d.ts.map
