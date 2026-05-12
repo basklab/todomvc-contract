@@ -1,0 +1,188 @@
+const todoSchema = {
+  type: 'object',
+  required: ['id', 'title', 'completed', 'createdAt', 'updatedAt'],
+  properties: {
+    id: { type: 'string', format: 'uuid' },
+    title: { type: 'string', minLength: 1, maxLength: 180 },
+    completed: { type: 'boolean' },
+    createdAt: { type: 'string', format: 'date-time' },
+    updatedAt: { type: 'string', format: 'date-time' },
+  },
+} as const
+
+const errorSchema = {
+  type: 'object',
+  required: ['message'],
+  properties: {
+    message: { type: 'string' },
+  },
+} as const
+
+const todoArrayResponse = {
+  description: 'Todo list',
+  content: {
+    'application/json': {
+      schema: {
+        type: 'array',
+        items: { $ref: '#/components/schemas/Todo' },
+      },
+    },
+  },
+} as const
+
+const todoResponse = {
+  description: 'Todo',
+  content: {
+    'application/json': {
+      schema: { $ref: '#/components/schemas/Todo' },
+    },
+  },
+} as const
+
+const noContentResponse = {
+  description: 'No content',
+} as const
+
+const notFoundResponse = {
+  description: 'Todo not found',
+  content: {
+    'application/json': {
+      schema: { $ref: '#/components/schemas/Error' },
+    },
+  },
+} as const
+
+export const todoOpenApiDocument = {
+  openapi: '3.0.3',
+  info: {
+    title: 'TodoMVC API',
+    version: '1.0.0',
+  },
+  paths: {
+    '/api/todos': {
+      get: {
+        operationId: 'listTodos',
+        summary: 'List todos',
+        parameters: [
+          {
+            name: 'filter',
+            in: 'query',
+            required: false,
+            schema: {
+              type: 'string',
+              enum: ['all', 'active', 'completed'],
+              default: 'all',
+            },
+          },
+        ],
+        responses: {
+          '200': todoArrayResponse,
+        },
+      },
+      post: {
+        operationId: 'createTodo',
+        summary: 'Create a todo',
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: { $ref: '#/components/schemas/CreateTodoRequest' },
+            },
+          },
+        },
+        responses: {
+          '201': todoResponse,
+        },
+      },
+      patch: {
+        operationId: 'toggleAllTodos',
+        summary: 'Mark every todo completed or active',
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: { $ref: '#/components/schemas/ToggleAllTodosRequest' },
+            },
+          },
+        },
+        responses: {
+          '200': todoArrayResponse,
+        },
+      },
+    },
+    '/api/todos/completed': {
+      delete: {
+        operationId: 'clearCompleted',
+        summary: 'Delete every completed todo',
+        responses: {
+          '204': noContentResponse,
+        },
+      },
+    },
+    '/api/todos/{id}': {
+      patch: {
+        operationId: 'updateTodo',
+        summary: 'Update a todo title or completion state',
+        parameters: [{ $ref: '#/components/parameters/TodoId' }],
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: { $ref: '#/components/schemas/UpdateTodoRequest' },
+            },
+          },
+        },
+        responses: {
+          '200': todoResponse,
+          '204': noContentResponse,
+          '404': notFoundResponse,
+        },
+      },
+      delete: {
+        operationId: 'deleteTodo',
+        summary: 'Delete a todo',
+        parameters: [{ $ref: '#/components/parameters/TodoId' }],
+        responses: {
+          '204': noContentResponse,
+          '404': notFoundResponse,
+        },
+      },
+    },
+  },
+  components: {
+    parameters: {
+      TodoId: {
+        name: 'id',
+        in: 'path',
+        required: true,
+        schema: { type: 'string', format: 'uuid' },
+      },
+    },
+    schemas: {
+      Todo: todoSchema,
+      CreateTodoRequest: {
+        type: 'object',
+        required: ['title'],
+        properties: {
+          title: { type: 'string', minLength: 1, maxLength: 180 },
+        },
+      },
+      UpdateTodoRequest: {
+        type: 'object',
+        minProperties: 1,
+        properties: {
+          title: { type: 'string', maxLength: 180 },
+          completed: { type: 'boolean' },
+        },
+      },
+      ToggleAllTodosRequest: {
+        type: 'object',
+        required: ['completed'],
+        properties: {
+          completed: { type: 'boolean' },
+        },
+      },
+      Error: errorSchema,
+    },
+  },
+} as const

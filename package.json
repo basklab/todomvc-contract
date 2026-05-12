@@ -9,11 +9,31 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./schema": {
+      "types": "./dist/schema.d.ts",
+      "default": "./dist/schema.js"
+    },
+    "./ts-rest": {
+      "types": "./dist/ts-rest.d.ts",
+      "default": "./dist/ts-rest.js"
+    },
+    "./hono": {
+      "types": "./dist/hono.d.ts",
+      "default": "./dist/hono.js"
+    },
+    "./openapi": {
+      "types": "./dist/openapi.d.ts",
+      "default": "./dist/openapi.js"
+    },
+    "./openapi.json": {
+      "default": "./dist/openapi.json"
     }
   },
   "scripts": {
+    "prepare": "pnpm build",
     "typecheck": "tsc --noEmit",
-    "build": "tsc"
+    "build": "tsc && node scripts/write-openapi.mjs"
   },
   "keywords": [
     "todomvc",
