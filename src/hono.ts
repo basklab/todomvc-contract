@@ -16,6 +16,7 @@ export {
 export const todoRoutes = {
   listTodos: { method: 'GET', path: '/api/todos' },
   createTodo: { method: 'POST', path: '/api/todos' },
+  getTodo: { method: 'GET', path: '/api/todos/:id' },
   toggleAllTodos: { method: 'PATCH', path: '/api/todos' },
   clearCompleted: { method: 'DELETE', path: '/api/todos/completed' },
   updateTodo: { method: 'PATCH', path: '/api/todos/:id' },

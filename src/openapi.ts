@@ -120,6 +120,15 @@ export const todoOpenApiDocument = {
       },
     },
     '/api/todos/{id}': {
+      get: {
+        operationId: 'getTodo',
+        summary: 'Get a todo',
+        parameters: [{ $ref: '#/components/parameters/TodoId' }],
+        responses: {
+          '200': todoResponse,
+          '404': notFoundResponse,
+        },
+      },
       patch: {
         operationId: 'updateTodo',
         summary: 'Update a todo title or completion state',

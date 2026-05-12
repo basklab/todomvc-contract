@@ -8,6 +8,10 @@ export declare const todoRoutes: {
         readonly method: "POST";
         readonly path: "/api/todos";
     };
+    readonly getTodo: {
+        readonly method: "GET";
+        readonly path: "/api/todos/:id";
+    };
     readonly toggleAllTodos: {
         readonly method: "PATCH";
         readonly path: "/api/todos";

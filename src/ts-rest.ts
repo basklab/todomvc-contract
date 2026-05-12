@@ -31,6 +31,18 @@ export const todoContract = c.router(
       },
       summary: 'Create a todo',
     },
+    getTodo: {
+      method: 'GET',
+      path: '/todos/:id',
+      pathParams: z.object({
+        id: z.string().uuid(),
+      }),
+      responses: {
+        200: TodoSchema,
+        404: ErrorSchema,
+      },
+      summary: 'Get a todo',
+    },
     toggleAllTodos: {
       method: 'PATCH',
       path: '/todos',

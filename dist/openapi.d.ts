@@ -103,6 +103,35 @@ export declare const todoOpenApiDocument: {
             };
         };
         readonly '/api/todos/{id}': {
+            readonly get: {
+                readonly operationId: "getTodo";
+                readonly summary: "Get a todo";
+                readonly parameters: readonly [{
+                    readonly $ref: "#/components/parameters/TodoId";
+                }];
+                readonly responses: {
+                    readonly '200': {
+                        readonly description: "Todo";
+                        readonly content: {
+                            readonly 'application/json': {
+                                readonly schema: {
+                                    readonly $ref: "#/components/schemas/Todo";
+                                };
+                            };
+                        };
+                    };
+                    readonly '404': {
+                        readonly description: "Todo not found";
+                        readonly content: {
+                            readonly 'application/json': {
+                                readonly schema: {
+                                    readonly $ref: "#/components/schemas/Error";
+                                };
+                            };
+                        };
+                    };
+                };
+            };
             readonly patch: {
                 readonly operationId: "updateTodo";
                 readonly summary: "Update a todo title or completion state";

@@ -38,6 +38,26 @@ export declare const todoContract: {
             }, z.core.$strip>;
         };
     };
+    getTodo: {
+        pathParams: z.ZodObject<{
+            id: z.ZodString;
+        }, z.core.$strip>;
+        summary: "Get a todo";
+        method: "GET";
+        path: "/api/todos/:id";
+        responses: {
+            200: z.ZodObject<{
+                id: z.ZodString;
+                title: z.ZodString;
+                completed: z.ZodBoolean;
+                createdAt: z.ZodString;
+                updatedAt: z.ZodString;
+            }, z.core.$strip>;
+            404: z.ZodObject<{
+                message: z.ZodString;
+            }, z.core.$strip>;
+        };
+    };
     toggleAllTodos: {
         summary: "Mark every todo completed or active";
         method: "PATCH";
