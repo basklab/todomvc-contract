@@ -52,6 +52,24 @@ const notFoundResponse = {
   },
 } as const
 
+const unauthorizedResponse = {
+  description: 'Authentication required',
+  content: {
+    'application/json': {
+      schema: { $ref: '#/components/schemas/Error' },
+    },
+  },
+} as const
+
+const cookieHeaderParameter = {
+  name: 'Cookie',
+  in: 'header',
+  required: false,
+  description:
+    'Browser-managed authentication cookies. Better Auth session cookies include better-auth.session_token or __Secure-better-auth.session_token, depending on the deployment.',
+  schema: { type: 'string' },
+} as const
+
 export const todoOpenApiDocument = {
   openapi: '3.0.3',
   info: {
@@ -64,6 +82,7 @@ export const todoOpenApiDocument = {
         operationId: 'listTodos',
         summary: 'List todos',
         parameters: [
+          { $ref: '#/components/parameters/CookieHeader' },
           {
             name: 'filter',
             in: 'query',
@@ -77,11 +96,13 @@ export const todoOpenApiDocument = {
         ],
         responses: {
           '200': todoArrayResponse,
+          '401': unauthorizedResponse,
         },
       },
       post: {
         operationId: 'createTodo',
         summary: 'Create a todo',
+        parameters: [{ $ref: '#/components/parameters/CookieHeader' }],
         requestBody: {
           required: true,
           content: {
@@ -92,11 +113,13 @@ export const todoOpenApiDocument = {
         },
         responses: {
           '201': todoResponse,
+          '401': unauthorizedResponse,
         },
       },
       patch: {
         operationId: 'toggleAllTodos',
         summary: 'Mark every todo completed or active',
+        parameters: [{ $ref: '#/components/parameters/CookieHeader' }],
         requestBody: {
           required: true,
           content: {
@@ -107,6 +130,7 @@ export const todoOpenApiDocument = {
         },
         responses: {
           '200': todoArrayResponse,
+          '401': unauthorizedResponse,
         },
       },
     },
@@ -114,8 +138,10 @@ export const todoOpenApiDocument = {
       delete: {
         operationId: 'clearCompleted',
         summary: 'Delete every completed todo',
+        parameters: [{ $ref: '#/components/parameters/CookieHeader' }],
         responses: {
           '204': noContentResponse,
+          '401': unauthorizedResponse,
         },
       },
     },
@@ -123,16 +149,23 @@ export const todoOpenApiDocument = {
       get: {
         operationId: 'getTodo',
         summary: 'Get a todo',
-        parameters: [{ $ref: '#/components/parameters/TodoId' }],
+        parameters: [
+          { $ref: '#/components/parameters/CookieHeader' },
+          { $ref: '#/components/parameters/TodoId' },
+        ],
         responses: {
           '200': todoResponse,
+          '401': unauthorizedResponse,
           '404': notFoundResponse,
         },
       },
       patch: {
         operationId: 'updateTodo',
         summary: 'Update a todo title or completion state',
-        parameters: [{ $ref: '#/components/parameters/TodoId' }],
+        parameters: [
+          { $ref: '#/components/parameters/CookieHeader' },
+          { $ref: '#/components/parameters/TodoId' },
+        ],
         requestBody: {
           required: true,
           content: {
@@ -144,15 +177,20 @@ export const todoOpenApiDocument = {
         responses: {
           '200': todoResponse,
           '204': noContentResponse,
+          '401': unauthorizedResponse,
           '404': notFoundResponse,
         },
       },
       delete: {
         operationId: 'deleteTodo',
         summary: 'Delete a todo',
-        parameters: [{ $ref: '#/components/parameters/TodoId' }],
+        parameters: [
+          { $ref: '#/components/parameters/CookieHeader' },
+          { $ref: '#/components/parameters/TodoId' },
+        ],
         responses: {
           '204': noContentResponse,
+          '401': unauthorizedResponse,
           '404': notFoundResponse,
         },
       },
@@ -160,6 +198,7 @@ export const todoOpenApiDocument = {
   },
   components: {
     parameters: {
+      CookieHeader: cookieHeaderParameter,
       TodoId: {
         name: 'id',
         in: 'path',

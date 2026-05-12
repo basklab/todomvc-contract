@@ -1,4 +1,4 @@
-export { CreateTodoRequestSchema, ErrorSchema, ListTodosQuerySchema, TodoFilterSchema, TodoSchema, ToggleAllTodosRequestSchema, UpdateTodoRequestSchema, } from './schema.js';
+export { CreateTodoRequestSchema, ErrorSchema, ListTodosQuerySchema, RequestCookieHeadersSchema, TodoFilterSchema, TodoSchema, ToggleAllTodosRequestSchema, UpdateTodoRequestSchema, } from './schema.js';
 export const todoRoutes = {
     listTodos: { method: 'GET', path: '/api/todos' },
     createTodo: { method: 'POST', path: '/api/todos' },

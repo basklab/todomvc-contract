@@ -11,6 +11,9 @@
         "summary": "List todos",
         "parameters": [
           {
+            "$ref": "#/components/parameters/CookieHeader"
+          },
+          {
             "name": "filter",
             "in": "query",
             "required": false,
@@ -38,12 +41,27 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       },
       "post": {
         "operationId": "createTodo",
         "summary": "Create a todo",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CookieHeader"
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -64,12 +82,27 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       },
       "patch": {
         "operationId": "toggleAllTodos",
         "summary": "Mark every todo completed or active",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CookieHeader"
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -93,6 +126,16 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
@@ -101,9 +144,24 @@
       "delete": {
         "operationId": "clearCompleted",
         "summary": "Delete every completed todo",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CookieHeader"
+          }
+        ],
         "responses": {
           "204": {
             "description": "No content"
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
@@ -113,6 +171,9 @@
         "operationId": "getTodo",
         "summary": "Get a todo",
         "parameters": [
+          {
+            "$ref": "#/components/parameters/CookieHeader"
+          },
           {
             "$ref": "#/components/parameters/TodoId"
           }
@@ -124,6 +185,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Todo"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
                 }
               }
             }
@@ -144,6 +215,9 @@
         "operationId": "updateTodo",
         "summary": "Update a todo title or completion state",
         "parameters": [
+          {
+            "$ref": "#/components/parameters/CookieHeader"
+          },
           {
             "$ref": "#/components/parameters/TodoId"
           }
@@ -172,6 +246,16 @@
           "204": {
             "description": "No content"
           },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Todo not found",
             "content": {
@@ -189,12 +273,25 @@
         "summary": "Delete a todo",
         "parameters": [
           {
+            "$ref": "#/components/parameters/CookieHeader"
+          },
+          {
             "$ref": "#/components/parameters/TodoId"
           }
         ],
         "responses": {
           "204": {
             "description": "No content"
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           },
           "404": {
             "description": "Todo not found",
@@ -212,6 +309,15 @@
   },
   "components": {
     "parameters": {
+      "CookieHeader": {
+        "name": "Cookie",
+        "in": "header",
+        "required": false,
+        "description": "Browser-managed authentication cookies. Better Auth session cookies include better-auth.session_token or __Secure-better-auth.session_token, depending on the deployment.",
+        "schema": {
+          "type": "string"
+        }
+      },
       "TodoId": {
         "name": "id",
         "in": "path",

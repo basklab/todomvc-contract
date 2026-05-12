@@ -27,3 +27,6 @@ export const ToggleAllTodosRequestSchema = z.object({
 export const ErrorSchema = z.object({
     message: z.string(),
 });
+export const RequestCookieHeadersSchema = z.object({
+    cookie: z.string().optional(),
+});

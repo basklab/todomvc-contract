@@ -35,8 +35,13 @@ export const ErrorSchema = z.object({
   message: z.string(),
 })
 
+export const RequestCookieHeadersSchema = z.object({
+  cookie: z.string().optional(),
+})
+
 export type Todo = z.infer<typeof TodoSchema>
 export type CreateTodoRequest = z.infer<typeof CreateTodoRequestSchema>
 export type UpdateTodoRequest = z.infer<typeof UpdateTodoRequestSchema>
 export type TodoFilter = z.infer<typeof TodoFilterSchema>
 export type ToggleAllTodosRequest = z.infer<typeof ToggleAllTodosRequestSchema>
+export type RequestCookieHeaders = z.infer<typeof RequestCookieHeadersSchema>

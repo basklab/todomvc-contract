@@ -10,6 +10,8 @@ export declare const todoOpenApiDocument: {
                 readonly operationId: "listTodos";
                 readonly summary: "List todos";
                 readonly parameters: readonly [{
+                    readonly $ref: "#/components/parameters/CookieHeader";
+                }, {
                     readonly name: "filter";
                     readonly in: "query";
                     readonly required: false;
@@ -33,11 +35,24 @@ export declare const todoOpenApiDocument: {
                             };
                         };
                     };
+                    readonly '401': {
+                        readonly description: "Authentication required";
+                        readonly content: {
+                            readonly 'application/json': {
+                                readonly schema: {
+                                    readonly $ref: "#/components/schemas/Error";
+                                };
+                            };
+                        };
+                    };
                 };
             };
             readonly post: {
                 readonly operationId: "createTodo";
                 readonly summary: "Create a todo";
+                readonly parameters: readonly [{
+                    readonly $ref: "#/components/parameters/CookieHeader";
+                }];
                 readonly requestBody: {
                     readonly required: true;
                     readonly content: {
@@ -59,11 +74,24 @@ export declare const todoOpenApiDocument: {
                             };
                         };
                     };
+                    readonly '401': {
+                        readonly description: "Authentication required";
+                        readonly content: {
+                            readonly 'application/json': {
+                                readonly schema: {
+                                    readonly $ref: "#/components/schemas/Error";
+                                };
+                            };
+                        };
+                    };
                 };
             };
             readonly patch: {
                 readonly operationId: "toggleAllTodos";
                 readonly summary: "Mark every todo completed or active";
+                readonly parameters: readonly [{
+                    readonly $ref: "#/components/parameters/CookieHeader";
+                }];
                 readonly requestBody: {
                     readonly required: true;
                     readonly content: {
@@ -88,6 +116,16 @@ export declare const todoOpenApiDocument: {
                             };
                         };
                     };
+                    readonly '401': {
+                        readonly description: "Authentication required";
+                        readonly content: {
+                            readonly 'application/json': {
+                                readonly schema: {
+                                    readonly $ref: "#/components/schemas/Error";
+                                };
+                            };
+                        };
+                    };
                 };
             };
         };
@@ -95,9 +133,22 @@ export declare const todoOpenApiDocument: {
             readonly delete: {
                 readonly operationId: "clearCompleted";
                 readonly summary: "Delete every completed todo";
+                readonly parameters: readonly [{
+                    readonly $ref: "#/components/parameters/CookieHeader";
+                }];
                 readonly responses: {
                     readonly '204': {
                         readonly description: "No content";
+                    };
+                    readonly '401': {
+                        readonly description: "Authentication required";
+                        readonly content: {
+                            readonly 'application/json': {
+                                readonly schema: {
+                                    readonly $ref: "#/components/schemas/Error";
+                                };
+                            };
+                        };
                     };
                 };
             };
@@ -107,6 +158,8 @@ export declare const todoOpenApiDocument: {
                 readonly operationId: "getTodo";
                 readonly summary: "Get a todo";
                 readonly parameters: readonly [{
+                    readonly $ref: "#/components/parameters/CookieHeader";
+                }, {
                     readonly $ref: "#/components/parameters/TodoId";
                 }];
                 readonly responses: {
@@ -116,6 +169,16 @@ export declare const todoOpenApiDocument: {
                             readonly 'application/json': {
                                 readonly schema: {
                                     readonly $ref: "#/components/schemas/Todo";
+                                };
+                            };
+                        };
+                    };
+                    readonly '401': {
+                        readonly description: "Authentication required";
+                        readonly content: {
+                            readonly 'application/json': {
+                                readonly schema: {
+                                    readonly $ref: "#/components/schemas/Error";
                                 };
                             };
                         };
@@ -136,6 +199,8 @@ export declare const todoOpenApiDocument: {
                 readonly operationId: "updateTodo";
                 readonly summary: "Update a todo title or completion state";
                 readonly parameters: readonly [{
+                    readonly $ref: "#/components/parameters/CookieHeader";
+                }, {
                     readonly $ref: "#/components/parameters/TodoId";
                 }];
                 readonly requestBody: {
@@ -162,6 +227,16 @@ export declare const todoOpenApiDocument: {
                     readonly '204': {
                         readonly description: "No content";
                     };
+                    readonly '401': {
+                        readonly description: "Authentication required";
+                        readonly content: {
+                            readonly 'application/json': {
+                                readonly schema: {
+                                    readonly $ref: "#/components/schemas/Error";
+                                };
+                            };
+                        };
+                    };
                     readonly '404': {
                         readonly description: "Todo not found";
                         readonly content: {
@@ -178,11 +253,23 @@ export declare const todoOpenApiDocument: {
                 readonly operationId: "deleteTodo";
                 readonly summary: "Delete a todo";
                 readonly parameters: readonly [{
+                    readonly $ref: "#/components/parameters/CookieHeader";
+                }, {
                     readonly $ref: "#/components/parameters/TodoId";
                 }];
                 readonly responses: {
                     readonly '204': {
                         readonly description: "No content";
+                    };
+                    readonly '401': {
+                        readonly description: "Authentication required";
+                        readonly content: {
+                            readonly 'application/json': {
+                                readonly schema: {
+                                    readonly $ref: "#/components/schemas/Error";
+                                };
+                            };
+                        };
                     };
                     readonly '404': {
                         readonly description: "Todo not found";
@@ -200,6 +287,15 @@ export declare const todoOpenApiDocument: {
     };
     readonly components: {
         readonly parameters: {
+            readonly CookieHeader: {
+                readonly name: "Cookie";
+                readonly in: "header";
+                readonly required: false;
+                readonly description: "Browser-managed authentication cookies. Better Auth session cookies include better-auth.session_token or __Secure-better-auth.session_token, depending on the deployment.";
+                readonly schema: {
+                    readonly type: "string";
+                };
+            };
             readonly TodoId: {
                 readonly name: "id";
                 readonly in: "path";

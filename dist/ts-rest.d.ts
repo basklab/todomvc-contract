@@ -1,4 +1,7 @@
 import { z } from 'zod';
+export declare const todoContractFetchOptions: {
+    readonly credentials: "include";
+};
 export declare const todoContract: {
     listTodos: {
         query: z.ZodObject<{
@@ -11,6 +14,9 @@ export declare const todoContract: {
         summary: "List todos";
         method: "GET";
         path: "/api/todos";
+        headers: z.ZodObject<{
+            cookie: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>;
         responses: {
             200: z.ZodArray<z.ZodObject<{
                 id: z.ZodString;
@@ -19,6 +25,9 @@ export declare const todoContract: {
                 createdAt: z.ZodString;
                 updatedAt: z.ZodString;
             }, z.core.$strip>>;
+            401: z.ZodObject<{
+                message: z.ZodString;
+            }, z.core.$strip>;
         };
     };
     createTodo: {
@@ -28,6 +37,9 @@ export declare const todoContract: {
             title: z.ZodString;
         }, z.core.$strip>;
         path: "/api/todos";
+        headers: z.ZodObject<{
+            cookie: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>;
         responses: {
             201: z.ZodObject<{
                 id: z.ZodString;
@@ -35,6 +47,9 @@ export declare const todoContract: {
                 completed: z.ZodBoolean;
                 createdAt: z.ZodString;
                 updatedAt: z.ZodString;
+            }, z.core.$strip>;
+            401: z.ZodObject<{
+                message: z.ZodString;
             }, z.core.$strip>;
         };
     };
@@ -45,6 +60,9 @@ export declare const todoContract: {
         summary: "Get a todo";
         method: "GET";
         path: "/api/todos/:id";
+        headers: z.ZodObject<{
+            cookie: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>;
         responses: {
             200: z.ZodObject<{
                 id: z.ZodString;
@@ -52,6 +70,9 @@ export declare const todoContract: {
                 completed: z.ZodBoolean;
                 createdAt: z.ZodString;
                 updatedAt: z.ZodString;
+            }, z.core.$strip>;
+            401: z.ZodObject<{
+                message: z.ZodString;
             }, z.core.$strip>;
             404: z.ZodObject<{
                 message: z.ZodString;
@@ -65,6 +86,9 @@ export declare const todoContract: {
             completed: z.ZodBoolean;
         }, z.core.$strip>;
         path: "/api/todos";
+        headers: z.ZodObject<{
+            cookie: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>;
         responses: {
             200: z.ZodArray<z.ZodObject<{
                 id: z.ZodString;
@@ -73,14 +97,23 @@ export declare const todoContract: {
                 createdAt: z.ZodString;
                 updatedAt: z.ZodString;
             }, z.core.$strip>>;
+            401: z.ZodObject<{
+                message: z.ZodString;
+            }, z.core.$strip>;
         };
     };
     clearCompleted: {
         summary: "Delete every completed todo";
         method: "DELETE";
         path: "/api/todos/completed";
+        headers: z.ZodObject<{
+            cookie: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>;
         responses: {
             204: typeof import("@ts-rest/core").ContractNoBody;
+            401: z.ZodObject<{
+                message: z.ZodString;
+            }, z.core.$strip>;
         };
     };
     updateTodo: {
@@ -94,6 +127,9 @@ export declare const todoContract: {
             completed: z.ZodOptional<z.ZodBoolean>;
         }, z.core.$strip>;
         path: "/api/todos/:id";
+        headers: z.ZodObject<{
+            cookie: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>;
         responses: {
             200: z.ZodObject<{
                 id: z.ZodString;
@@ -103,6 +139,9 @@ export declare const todoContract: {
                 updatedAt: z.ZodString;
             }, z.core.$strip>;
             204: typeof import("@ts-rest/core").ContractNoBody;
+            401: z.ZodObject<{
+                message: z.ZodString;
+            }, z.core.$strip>;
             404: z.ZodObject<{
                 message: z.ZodString;
             }, z.core.$strip>;
@@ -115,8 +154,14 @@ export declare const todoContract: {
         summary: "Delete a todo";
         method: "DELETE";
         path: "/api/todos/:id";
+        headers: z.ZodObject<{
+            cookie: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>;
         responses: {
             204: typeof import("@ts-rest/core").ContractNoBody;
+            401: z.ZodObject<{
+                message: z.ZodString;
+            }, z.core.$strip>;
             404: z.ZodObject<{
                 message: z.ZodString;
             }, z.core.$strip>;

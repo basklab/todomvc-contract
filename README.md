@@ -8,5 +8,9 @@ Shared contract files for TodoMVC framework implementations.
 Apps should treat this branch as the canonical contract and mount it as a
 submodule named `contract`.
 
+Todo API clients should send browser-managed auth cookies by using the exported
+`todoContractFetchOptions` value, which sets `fetchOptions.credentials` to
+`'include'`.
+
 OpenAPI documentation should be generated from the `ts-rest` contract when a
 non-TypeScript API description is needed.

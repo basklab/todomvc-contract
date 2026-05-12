@@ -1,4 +1,4 @@
-export { CreateTodoRequestSchema, ErrorSchema, ListTodosQuerySchema, TodoFilterSchema, TodoSchema, ToggleAllTodosRequestSchema, UpdateTodoRequestSchema, type CreateTodoRequest, type Todo, type TodoFilter, type ToggleAllTodosRequest, type UpdateTodoRequest, } from './schema.js';
+export { CreateTodoRequestSchema, ErrorSchema, ListTodosQuerySchema, RequestCookieHeadersSchema, TodoFilterSchema, TodoSchema, ToggleAllTodosRequestSchema, UpdateTodoRequestSchema, type CreateTodoRequest, type RequestCookieHeaders, type Todo, type TodoFilter, type ToggleAllTodosRequest, type UpdateTodoRequest, } from './schema.js';
 export declare const todoRoutes: {
     readonly listTodos: {
         readonly method: "GET";
